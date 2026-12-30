@@ -125,6 +125,11 @@ class Printer:
             m.add_printer_objects(config)
         # Validate that there are no undefined parameters in the config file
         pconfig.check_unused_options(config)
+        # Runtime pin/motor maps arrive over motor/apply_config (or config/apply)
+        # before MCU identify. Pins cannot be added after identify.
+        motor_control = self.lookup_object("motor_control", None)
+        if motor_control is not None:
+            motor_control.wait_until_configured()
     def _connect(self, eventtime):
         try:
             self._read_config()

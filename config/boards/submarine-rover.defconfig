@@ -1,0 +1,6 @@
+# Submarine ROV — STM32F405 reference board (matches config/klipper/printer.cfg pin class)
+# Load: cp config/boards/submarine-rover.defconfig .config && make olddefconfig && make
+CONFIG_MACH_STM32=y
+CONFIG_MACH_STM32F405=y
+CONFIG_STM32_FLASH_START_8000=y
+CONFIG_STM32_USB_PA11_PA12=y
