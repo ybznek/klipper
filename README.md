@@ -6,7 +6,7 @@ This directory is the **Submarine ROV Klipper fork**: MCU firmware plus the matc
 **Fork record:** [`VENDOR.md`](VENDOR.md)  
 **Repo index:** [`../../KLIPPER.md`](../../KLIPPER.md)
 
-The older personal GitHub tree `https://github.com/ybznek/klipper` (2022) is not this fork. Keep the in-repo path `firmware/submarine-mcu/klippy`.
+This fork is published at [`https://github.com/ybznek/klipper`](https://github.com/ybznek/klipper) and checked out in the Submarine repo as the git submodule `firmware/submarine-mcu/`. Keep the host path `firmware/submarine-mcu/klippy`.
 
 **Phase 1:** pin upstream Klipper, keep the MCU build tree, prove Kconfig.  
 **Phase 2:** reproducible board defconfig, cross-build proof, ROV command stubs.

@@ -1,8 +1,8 @@
 # Project Klipper fork record
 
-This tree is the **Submarine ROV Klipper fork**. It lives at `firmware/submarine-mcu/` and is derived from [Klipper](https://github.com/klipper3d/klipper), licensed under **GNU GPLv3** (see `COPYING`).
+This tree is the **Submarine ROV Klipper fork**. It is published at [`https://github.com/ybznek/klipper`](https://github.com/ybznek/klipper) and checked out in the Submarine repo as the git submodule `firmware/submarine-mcu/`. It is derived from [Klipper](https://github.com/klipper3d/klipper), licensed under **GNU GPLv3** (see `COPYING`).
 
-The older personal GitHub fork `https://github.com/ybznek/klipper` (2022) is not this tree. Keep the in-repo path `firmware/submarine-mcu/klippy`.
+Keep the submodule path `firmware/submarine-mcu/klippy`. Official upstream remote: `https://github.com/Klipper3d/klipper`.
 
 Repo index: [`../../KLIPPER.md`](../../KLIPPER.md).
 
