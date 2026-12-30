@@ -1,8 +1,0 @@
-/serveOctoprint &
-/serviceRunner /klipper 10 &
-/serviceRunner /moonraker 10 &
-
-while true;
-do
-sleep 1h
-done

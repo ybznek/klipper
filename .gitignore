@@ -1,7 +1,15 @@
-.idea
-out
-*.so
+# Klipper MCU build artifacts
+/out/
+/.config
+/.config.old
+
+# Python bytecode (klippy host). Keep klippy/*.py sources visible.
+__pycache__/
 *.pyc
-.config
-.config.old
-klippy/.version
+
+# Local klippy host virtualenv
+/venv/
+
+# chelper shared library built on first klippy start
+klippy/chelper/*.so
+klippy/chelper/*.so.*

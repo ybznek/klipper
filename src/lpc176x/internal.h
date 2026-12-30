@@ -14,6 +14,8 @@
 #define PCLK_I2C0 7
 #define PCLK_SSP1 10
 #define PCLK_ADC 12
+#define PCLK_CAN1 13
+#define PCLK_CAN2 14
 #define PCLK_I2C1 19
 #define PCLK_SSP0 21
 #define PCLK_UART3 25
@@ -23,5 +25,6 @@ int is_enabled_pclock(uint32_t pclk);
 void enable_pclock(uint32_t pclk);
 uint32_t get_pclock_frequency(uint32_t pclk);
 void gpio_peripheral(uint32_t gpio, int func, int pullup);
+void usb_disconnect(void);
 
 #endif // internal.h

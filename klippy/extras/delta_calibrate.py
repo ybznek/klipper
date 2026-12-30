@@ -45,7 +45,7 @@ def measurements_to_distances(measured_params, delta_params):
         od - opw
         for od, opw in zip(mp['OUTER_DISTS'], mp['OUTER_PILLAR_WIDTHS']) ]
     # Convert angles in degrees to an XY multiplier
-    obj_angles = map(math.radians, MeasureAngles)
+    obj_angles = list(map(math.radians, MeasureAngles))
     xy_angles = list(zip(map(math.cos, obj_angles), map(math.sin, obj_angles)))
     # Calculate stable positions for center measurements
     inner_ridge = MeasureRidgeRadius * scale
@@ -152,12 +152,12 @@ class DeltaCalibrate:
                            "%.3f,%.3f,%.3f" % tuple(spos1))
             configfile.set(section, "distance%d_pos2" % (i,),
                            "%.3f,%.3f,%.3f" % tuple(spos2))
-    def probe_finalize(self, offsets, positions):
+    def probe_finalize(self, positions):
         # Convert positions into (z_offset, stable_position) pairs
-        z_offset = offsets[2]
         kin = self.printer.lookup_object('toolhead').get_kinematics()
-        delta_params = kin.get_calibration()
-        probe_positions = [(z_offset, delta_params.calc_stable_position(p))
+        csp = kin.get_calibration().calc_stable_position
+        probe_positions = [(p.test_z - p.bed_z,
+                            csp([p.test_x, p.test_y, p.test_z]))
                            for p in positions]
         # Perform analysis
         self.calculate_params(probe_positions, self.last_distances)
